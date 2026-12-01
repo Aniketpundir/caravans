@@ -164,7 +164,7 @@ const Step1 = ({ next, data, setData }) => {
                     questions regarding your reservation, our team will be happy to assist you.
                     Please feel free to contact us.
                 </p>
-                <button className="contact-btn" onClick={() => { Navigate("/contact-us"); handleClick(); }}>
+                <button className="contact-btn" onClick={() => { Navigate("/contact"); handleClick(); }}>
                     Contact Us
                 </button>
                 <h5 className="thank-you-text">
