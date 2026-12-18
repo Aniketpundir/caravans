@@ -84,7 +84,12 @@ const Step1 = ({ next, data, setData }) => {
                     setFetchError("Failed to load lots. Please try again.");
                     return;
                 }
-                setLots(json.data.filter((lot) => !lot.isDisabled));
+                const activeLots = json.data.filter((lot) => !lot.isDisabled);
+                const isExtraLargeLot = (lot) =>
+                    /^extra\s+large\s+lot\b/i.test(lot.serviceName?.trim() || "");
+                // Keep the other lots in API order and show Extra Large last.
+                activeLots.sort((a, b) => Number(isExtraLargeLot(a)) - Number(isExtraLargeLot(b)));
+                setLots(activeLots);
             } catch {
                 setFetchError("Network error. Please check your connection.");
             } finally {
